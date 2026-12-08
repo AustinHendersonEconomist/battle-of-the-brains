@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#09132a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Battle Brains" />
+  <title>Battle of the Brains — Otago Economics Prep</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-mark">B</div>
+        <div class="brand-text">
+          <h1>Battle of the Brains</h1>
+          <span id="bank-subtitle" class="subtitle">Otago Econ Prep • Loading…</span>
+        </div>
+      </div>
+
+      <div class="header-stats">
+        <div class="pill score-pill" title="Current mock tournament score">
+          <span class="pill-label">MOCK</span>
+          <span id="header-mock-score" class="pill-value">0 / 104</span>
+        </div>
+        <div class="pill streak-pill" title="Current correct streak">
+          <span class="pill-label">STREAK</span>
+          <span id="header-streak" class="pill-value">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Primary Tabs -->
+    <nav class="mode-tabs" role="tablist" aria-label="Training modes">
+      <button class="mode-tab active" data-view="mock" role="tab" aria-selected="true">
+        <span class="tab-icon">🏆</span>
+        <span>Mock Quiz</span>
+      </button>
+      <button class="mode-tab" data-view="drill" role="tab" aria-selected="false">
+        <span class="tab-icon">🎯</span>
+        <span>Round Drill</span>
+      </button>
+      <button class="mode-tab" data-view="stats" role="tab" aria-selected="false">
+        <span class="tab-icon">📊</span>
+        <span>Readiness</span>
+      </button>
+    </nav>
+
+    <!-- Loading -->
+    <section id="loading-view" class="loading-view">
+      <div class="spinner"></div>
+      <p id="loading-text">Loading Battle of the Brains question bank…</p>
+    </section>
+
+    <main>
+      <!-- VIEW 1: MOCK TOURNAMENT SCORECARD -->
+      <section id="view-mock" class="view hidden" aria-label="Mock Battle of the Brains">
+        <div id="mock-scorecard-screen">
+          <div class="toolbar">
+            <div class="filter-row">
+              <div class="pack-chips" id="mock-set-chips" role="group" aria-label="Choose mock test">
+                <button class="chip active" data-set="0">Mock #1</button>
+                <button class="chip" data-set="1">Mock #2</button>
+                <button class="chip" data-set="2">Mock #3</button>
+                <button class="chip" data-set="3">Mock #4</button>
+                <button class="chip" data-set="4">Mock #5</button>
+              </div>
+              <div class="toolbar-actions">
+                <button id="btn-random-mock" class="btn btn-gold">↻ Shuffle Mock</button>
+              </div>
+            </div>
+            <div class="mock-banner">
+              <div class="mock-banner-left">
+                <strong id="mock-title">Official Format • Mock #1</strong>
+                <span id="mock-subtitle">12 rounds × 8 pts + Cumulative Puzzle (8 pts) = 104 pts</span>
+              </div>
+              <div class="mock-banner-right">
+                <span id="mock-total-badge" class="total-badge">0 / 104 pts</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="scorecard-list" class="scorecard-list"></div>
+        </div>
+
+        <!-- ACTIVE MOCK ROUND RUNNER -->
+        <div id="mock-runner-screen" class="runner-wrap hidden">
+          <div class="runner-top">
+            <button id="btn-back-scorecard" class="btn btn-ghost btn-sm">← Scorecard</button>
+            <div class="runner-meta">
+              <span id="runner-round-title" class="runner-round-title">Round 1</span>
+              <span id="runner-progress" class="runner-progress">Q 1 / 8</span>
+            </div>
+            <div class="answer-style-toggle" id="mock-style-toggle">
+              <button class="style-btn active" data-style="mc">4 Choices</button>
+              <button class="style-btn" data-style="type">Type</button>
+              <button class="style-btn" data-style="flash">Reveal</button>
+            </div>
+          </div>
+
+          <div id="mock-question-mount"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: ROUND DRILL -->
+      <section id="view-drill" class="view hidden" aria-label="Round Drill">
+        <div class="drill-toolbar">
+          <div class="drill-controls">
+            <label class="select-wrap">
+              <span>Round</span>
+              <select id="drill-round-select"></select>
+            </label>
+            <label class="select-wrap">
+              <span>Answer Style</span>
+              <select id="drill-style-select">
+                <option value="auto">Smart Default</option>
+                <option value="mc">Multiple Choice (4)</option>
+                <option value="type">Type Answer</option>
+                <option value="flash">Flashcard / Reveal</option>
+              </select>
+            </label>
+          </div>
+          <div class="drill-meta-row">
+            <span id="drill-pool-info" class="board-meta">40 questions in round</span>
+            <button id="btn-drill-shuffle" class="btn btn-ghost btn-sm">↻ Reshuffle</button>
+          </div>
+        </div>
+
+        <div id="drill-question-mount" class="runner-wrap"></div>
+      </section>
+
+      <!-- VIEW 3: TEAM READINESS & BOOKMARKS -->
+      <section id="view-stats" class="view hidden" aria-label="Team Readiness">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Questions Practised</div>
+            <div id="stat-seen" class="stat-big">0</div>
+            <div id="stat-seen-sub" class="stat-sub">of 504</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Overall Accuracy</div>
+            <div id="stat-accuracy" class="stat-big">—</div>
+            <div id="stat-correct-sub" class="stat-sub">0 correct</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Best Streak</div>
+            <div id="stat-best-streak" class="stat-big">0</div>
+            <div class="stat-sub">in a row</div>
+          </div>
+          <div class="stat-card stat-card-gold">
+            <div class="stat-label">Best Mock Score</div>
+            <div id="stat-best-mock" class="stat-big">0</div>
+            <div class="stat-sub">out of 104 pts</div>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h3>Readiness by Battle of the Brains Round</h3>
+          </div>
+          <div id="round-stats-list" class="cat-stats-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h3>Bookmarked for Team Review (<span id="bookmark-count">0</span>)</h3>
+            <button id="btn-clear-bookmarks" class="btn btn-ghost btn-sm">Clear All</button>
+          </div>
+          <div id="bookmarks-list" class="bookmarks-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h3>Practice Tips &amp; Reset</h3>
+          </div>
+          <p class="help-text">
+            <strong>Pro tip for the team:</strong> Use <strong>Type</strong> mode on <em>Anagrammatical</em>,
+            <em>Spelling Bee</em> (strict NZ/UK Oxford spelling!), and <em>Just One Number</em> to simulate
+            writing answers on the paper sheet tomorrow. Tap <strong>Round Drill</strong> to target weak rounds.
+          </p>
+          <div class="settings-actions">
+            <button id="btn-reset-progress" class="btn btn-danger">Reset Practice Progress</button>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

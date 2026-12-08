@@ -1,0 +1,18 @@
+{
+  "name": "Battle of the Brains — Otago Econ Prep",
+  "short_name": "Battle Brains",
+  "description": "Tailored 13-round pub quiz trainer for the University of Otago Business School Battle of the Brains.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#09132a",
+  "theme_color": "#09132a",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
